@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edge Digital — Creative Technology Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--black:#02010e;--deep:#06041a;--card:#0c0828;--cyan:#00ffff;--purple:#cc00ff;--pink:#ff00bb;--violet:#8800ff;--white:#f0eeff;--muted:#8070aa}
+html,body{height:100%;overflow:hidden}
+body{background:var(--black);color:var(--white);font-family:'Space Grotesk',sans-serif}
+canvas#sc{position:fixed;inset:0;z-index:0;pointer-events:none}
+#intro{position:fixed;inset:0;z-index:1000;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#ic{position:absolute;inset:0}
+.il{font-family:'Bebas Neue',sans-serif;font-size:5.5rem;letter-spacing:.15em;position:relative;z-index:2;opacity:0;transform:scale(.4);transition:all 1s cubic-bezier(.16,1,.3,1);text-shadow:0 0 80px var(--cyan),0 0 160px var(--purple)}
+.il em{color:var(--cyan);font-style:normal}
+.it{font-size:.7rem;letter-spacing:.5em;text-transform:uppercase;color:var(--purple);position:relative;z-index:2;opacity:0;margin-top:.8rem;transition:all 1s .3s;text-shadow:0 0 30px var(--purple)}
+.iicons{display:flex;gap:1.8rem;margin-top:2.5rem;position:relative;z-index:2;opacity:0;transition:opacity .5s .6s}
+.iic{width:54px;height:54px;border:1px solid rgba(204,0,255,.6);display:flex;align-items:center;justify-content:center;font-size:1.4rem;opacity:0;transform:translateY(30px);box-shadow:0 0 20px rgba(204,0,255,.4),inset 0 0 20px rgba(204,0,255,.1)}
+.ibar{width:240px;height:2px;background:rgba(255,255,255,.06);margin-top:2.5rem;position:relative;z-index:2;overflow:hidden;opacity:0;transition:opacity .4s 1s}
+.ibf{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));transition:width 2.2s .8s ease;box-shadow:0 0 15px var(--purple)}
+#intro.go .il{opacity:1;transform:scale(1)}
+#intro.go .it{opacity:1}
+#intro.go .iicons{opacity:1}
+#intro.go .ibar{opacity:1}
+#app{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;opacity:0;transition:opacity .6s}
+#app.on{opacity:1}
+nav{flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.8rem;background:rgba(2,1,14,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(204,0,255,.4);box-shadow:0 0 40px rgba(204,0,255,.18)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.15em;cursor:pointer;text-shadow:0 0 25px var(--cyan)}
+.logo em{color:var(--cyan);font-style:normal}
+.nl{display:flex;gap:1.1rem;list-style:none}
+.nl a{color:var(--muted);font-size:.67rem;text-decoration:none;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .25s;border-bottom:1px solid transparent;padding:.2rem 0}
+.nl a:hover,.nl a.act{color:var(--cyan);border-bottom-color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+.ncta{background:transparent;border:1px solid var(--purple);color:var(--purple);padding:.42rem 1.1rem;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:all .25s;box-shadow:0 0 15px rgba(204,0,255,.25);text-shadow:0 0 10px var(--purple)}
+.ncta:hover{background:var(--purple);color:var(--black);box-shadow:0 0 35px rgba(204,0,255,.7)}
+#pages{flex:1;overflow:hidden;position:relative}
+.page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;pointer-events:none;transform:translateY(18px);transition:opacity .4s,transform .4s}
+.page.active{opacity:1;pointer-events:all;transform:translateY(0)}
+.page::-webkit-scrollbar{width:3px}
+.page::-webkit-scrollbar-thumb{background:rgba(204,0,255,.5)}
+.ey{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--cyan);margin-bottom:.9rem;display:flex;align-items:center;gap:.7rem;text-shadow:0 0 12px var(--cyan)}
+.ey::before{content:'//';color:var(--purple);text-shadow:0 0 12px var(--purple)}
+.st{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,5vw,4.2rem);line-height:.92;margin-bottom:.9rem}
+.sub{max-width:500px;color:var(--muted);line-height:1.75;font-size:.87rem;margin-bottom:2rem}
+.gc{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(0,255,255,.3))}
+.gp{background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(204,0,255,.3))}
+.ot{color:transparent;-webkit-text-stroke:1px rgba(0,255,255,.5)}
+.bp{background:linear-gradient(135deg,var(--cyan),var(--violet));border:none;color:#fff;padding:.78rem 1.8rem;font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .25s;box-shadow:0 0 25px rgba(0,255,255,.25)}
+.bp:hover{transform:translateY(-2px);box-shadow:0 0 45px rgba(0,255,255,.5)}
+.bg{background:transparent;border:1px solid rgba(204,0,255,.45);color:var(--white);padding:.78rem 1.8rem;font-family:'Space Grotesk',sans-serif;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.bg:hover{border-color:var(--purple);color:var(--purple);box-shadow:0 0 25px rgba(204,0,255,.35)}
+.bk{display:inline-flex;align-items:center;gap:.5rem;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);cursor:pointer;margin-bottom:1.6rem;background:none;border:none;font-family:'Space Grotesk',sans-serif;transition:color .25s}
+.bk:hover{color:var(--cyan)}
+.dvdr{height:1px;background:linear-gradient(90deg,transparent,var(--purple),var(--cyan),transparent);margin:2rem 0;box-shadow:0 0 10px rgba(204,0,255,.4)}
+.nc{border:1px solid rgba(204,0,255,.4);position:relative;background:var(--card);box-shadow:0 0 30px rgba(204,0,255,.1),inset 0 0 30px rgba(204,0,255,.03)}
+.nc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));box-shadow:0 0 15px var(--purple)}
+.mqw{padding:1.5rem 0;overflow:hidden;border-top:1px solid rgba(204,0,255,.3);border-bottom:1px solid rgba(204,0,255,.3);background:rgba(6,4,26,.85)}
+.mqt{display:flex;gap:2rem;white-space:nowrap;animation:mq 22s linear infinite}
+.mi{font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:.22em;color:var(--muted);display:flex;align-items:center;gap:1.8rem;flex-shrink:0}
+.md{width:6px;height:6px;border-radius:50%;background:var(--purple);box-shadow:0 0 12px var(--purple),0 0 25px var(--purple);flex-shrink:0}
+@keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.sr{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(0,255,255,.15);border-bottom:1px solid rgba(0,255,255,.15)}
+.stt{text-align:center;padding:1.5rem 1rem;border-right:1px solid rgba(0,255,255,.1)}
+.stt:last-child{border-right:none}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(0,255,255,.4))}
+.sl{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(204,0,255,.2)}
+.sc{background:var(--card);padding:1.8rem 1.6rem;cursor:pointer;transition:all .35s;border:1px solid transparent;position:relative;overflow:hidden}
+.sc::after{content:'Explore \2192';position:absolute;bottom:1.1rem;right:1.3rem;font-size:.63rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);opacity:0;transition:opacity .3s;text-shadow:0 0 10px var(--cyan)}
+.sc:hover{background:#110830;border-color:var(--purple);transform:translateY(-3px);box-shadow:0 0 35px rgba(204,0,255,.3)}
+.sc:hover::after{opacity:1}
+.snum{font-family:'Bebas Neue',sans-serif;font-size:.72rem;color:rgba(204,0,255,.5);letter-spacing:.1em;margin-bottom:.9rem}
+.sico{font-size:1.4rem;margin-bottom:.9rem;display:block}
+.snm{font-family:'Bebas Neue',sans-serif;font-size:1.28rem;letter-spacing:.05em;margin-bottom:.6rem}
+.sds{font-size:.76rem;color:var(--muted);line-height:1.7}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem}
+.pcard{padding:2rem 1.7rem;background:var(--card);border:1px solid rgba(204,0,255,.3);position:relative;overflow:hidden;transition:all .35s}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.pcard:nth-child(1)::before{background:linear-gradient(90deg,var(--cyan),var(--purple));box-shadow:0 0 12px var(--cyan)}
+.pcard:nth-child(2)::before{background:linear-gradient(90deg,var(--purple),var(--pink));box-shadow:0 0 18px var(--purple)}
+.pcard:nth-child(3)::before{background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 12px var(--violet)}
+.pcard:hover{border-color:var(--purple);box-shadow:0 0 40px rgba(204,0,255,.25);transform:translateY(-3px)}
+.pcard.feat{border-color:rgba(204,0,255,.6);box-shadow:0 0 30px rgba(204,0,255,.2)}
+.pbadge{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid;padding:.22rem .65rem;display:inline-block;margin-bottom:.9rem}
+.pname{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.08em;margin-bottom:.3rem}
+.pprice{font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:1;margin-bottom:.15rem;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(0,255,255,.35))}
+.pmo{font-size:.7rem;color:var(--muted);margin-bottom:1.1rem}
+.pfeat{list-style:none;margin-bottom:1.4rem}
+.pfeat li{font-size:.76rem;color:var(--muted);line-height:1.7;padding:.28rem 0;border-bottom:1px solid rgba(204,0,255,.08);display:flex;align-items:center;gap:.6rem}
+.pfeat li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);flex-shrink:0}
+.ow{position:relative;height:300px;flex-shrink:0}
+.orb{position:absolute;top:50%;left:50%;width:140px;height:140px;border-radius:50%;background:conic-gradient(var(--violet),var(--cyan),var(--pink),var(--violet));animation:spin 6s linear infinite;box-shadow:0 0 50px rgba(136,0,255,.6),0 0 100px rgba(0,255,255,.2)}
+.orb::before{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--deep)}
+.orb::after{content:'AI';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue',sans-serif;font-size:2.6rem;letter-spacing:.1em;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 12px var(--cyan))}
+.ring{position:absolute;top:50%;left:50%;border-radius:50%}
+.r1{width:200px;height:200px;border:1px solid rgba(0,255,255,.4);animation:spin 9s linear infinite;box-shadow:0 0 18px rgba(0,255,255,.12)}
+.r2{width:260px;height:260px;border:1px solid rgba(204,0,255,.45);animation:spin 14s linear reverse;box-shadow:0 0 18px rgba(204,0,255,.12)}
+.r3{width:320px;height:320px;border:1px solid rgba(255,0,187,.3);animation:spin 20s linear infinite;box-shadow:0 0 18px rgba(255,0,187,.08)}
+.rdot{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem}
+.tcard{background:var(--card);border:1px solid rgba(204,0,255,.25);padding:2rem 1.8rem;position:relative;transition:all .35s}
+.tcard:hover{border-color:var(--purple);box-shadow:0 0 30px rgba(204,0,255,.2)}
+.stars{color:var(--cyan);font-size:.85rem;margin-bottom:1rem;text-shadow:0 0 8px var(--cyan)}
+.ttext{font-size:.82rem;color:var(--muted);line-height:1.75;margin-bottom:1.2rem;font-style:italic}
+.tname{font-size:.82rem;font-weight:700;margin-bottom:.15rem}
+.trole{font-size:.68rem;color:var(--muted);letter-spacing:.08em}
+.pgal{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(204,0,255,.15);margin-top:1.5rem}
+.pitem{background:var(--card);padding:2rem 1.8rem;cursor:pointer;transition:all .35s;border:1px solid transparent}
+.pitem:hover{background:#110830;border-color:var(--cyan);box-shadow:0 0 30px rgba(0,255,255,.15)}
+.ptag{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--purple);margin-bottom:.8rem;text-shadow:0 0 8px var(--purple)}
+.pthumb{width:100%;height:110px;border:1px solid rgba(204,0,255,.2);margin-bottom:1.2rem;display:flex;align-items:center;justify-content:center;font-size:3rem;background:rgba(204,0,255,.05)}
+.ptitle{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.05em;margin-bottom:.5rem}
+.pdesc{font-size:.74rem;color:var(--muted);line-height:1.6}
+.faqitem{border:1px solid rgba(204,0,255,.2);margin-bottom:.8rem;background:var(--card);transition:all .35s;overflow:hidden}
+.faqitem:hover{border-color:var(--purple)}
+.faqq{padding:1.2rem 1.5rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:.87rem;font-weight:600;user-select:none}
+.faqq:hover{color:var(--cyan)}
+.faqarrow{color:var(--purple);font-size:1rem;transition:transform .3s;text-shadow:0 0 8px var(--purple)}
+.faqa{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease;font-size:.82rem;color:var(--muted);line-height:1.75;padding:0 1.5rem}
+.faqitem.open .faqa{max-height:200px;padding:.3rem 1.5rem 1.2rem}
+.faqitem.open .faqarrow{transform:rotate(45deg);color:var(--cyan)}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem}
+.bcard{background:var(--card);border:1px solid rgba(204,0,255,.2);overflow:hidden;cursor:pointer;transition:all .35s}
+.bcard:hover{border-color:var(--purple);transform:translateY(-3px);box-shadow:0 0 25px rgba(204,0,255,.2)}
+.bthumb{height:90px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;background:linear-gradient(135deg,rgba(204,0,255,.1),rgba(0,255,255,.05));border-bottom:1px solid rgba(204,0,255,.15)}
+.bcat{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--purple);margin:.9rem 1.2rem .4rem;text-shadow:0 0 8px var(--purple)}
+.btitle{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.04em;margin:0 1.2rem .5rem;line-height:1.1}
+.bexc{font-size:.73rem;color:var(--muted);line-height:1.6;margin:0 1.2rem 1.2rem}
+.jgrid{display:flex;flex-direction:column;gap:.8rem;margin-top:1.5rem}
+.jcard{background:var(--card);border:1px solid rgba(204,0,255,.25);padding:1.5rem 1.8rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all .35s}
+.jcard:hover{border-color:var(--purple);box-shadow:0 0 25px rgba(204,0,255,.2);background:#110830}
+.jtitle{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.05em;margin-bottom:.3rem}
+.jmeta{display:flex;gap:.8rem;flex-wrap:wrap}
+.jbadge{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(204,0,255,.3);color:var(--muted);padding:.2rem .6rem}
+.jarrow{color:var(--cyan);font-size:1.2rem;text-shadow:0 0 10px var(--cyan)}
+.pti{display:grid;grid-template-columns:62px 1fr;gap:1.4rem;margin-bottom:2.2rem}
+.ptnw{display:flex;flex-direction:column;align-items:center}
+.ptnum{width:44px;height:44px;border:1px solid rgba(0,255,255,.4);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--cyan);transition:all .3s;flex-shrink:0;box-shadow:0 0 15px rgba(0,255,255,.15)}
+.pti:hover .ptnum{background:linear-gradient(135deg,var(--cyan),var(--violet));color:var(--black);box-shadow:0 0 30px rgba(0,255,255,.5)}
+.ptline{width:1px;flex:1;background:linear-gradient(180deg,rgba(204,0,255,.6),transparent);margin-top:.4rem}
+.ptlbl{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--purple);margin-bottom:.35rem;text-shadow:0 0 10px var(--purple)}
+.pttitle{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.04em;margin-bottom:.5rem}
+.ptdesc{color:var(--muted);font-size:.83rem;line-height:1.75;max-width:540px}
+.tags{margin-top:.7rem;display:flex;flex-wrap:wrap;gap:.3rem}
+.tag{border:1px solid rgba(204,0,255,.2);color:var(--muted);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .6rem;display:inline-block;transition:all .3s}
+.tag:hover{border-color:var(--purple);color:var(--purple)}
+.fg{display:flex;flex-direction:column;gap:.32rem;margin-bottom:.8rem}
+label{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+input,textarea,select{background:rgba(204,0,255,.05);border:1px solid rgba(204,0,255,.28);color:var(--white);padding:.72rem .95rem;font-family:'Space Grotesk',sans-serif;font-size:.83rem;outline:none;transition:all .3s;width:100%}
+input:focus,textarea:focus,select:focus{border-color:var(--cyan);background:rgba(0,255,255,.05);box-shadow:0 0 18px rgba(0,255,255,.12)}
+textarea{resize:vertical;min-height:95px}
+select option{background:var(--deep)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fsuc{display:none;background:rgba(0,255,255,.07);border:1px solid var(--cyan);padding:1.4rem;text-align:center;margin-top:.9rem;box-shadow:0 0 25px rgba(0,255,255,.12)}
+.fsuc.show{display:block}
+.avis{position:relative;height:240px;border:1px solid rgba(204,0,255,.35);background:var(--card);overflow:hidden;box-shadow:0 0 40px rgba(204,0,255,.15)}
+.avt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:6.5rem;color:rgba(204,0,255,.1);user-select:none;text-shadow:0 0 80px rgba(204,0,255,.3)}
+.aacc{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));box-shadow:0 0 15px var(--purple)}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(204,0,255,.18)}
+.vc{background:var(--card);padding:1.8rem 1.5rem;transition:all .3s}
+.vc:hover{background:#110830}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.6rem}
+.ii{background:rgba(204,0,255,.04);border:1px solid rgba(204,0,255,.2);padding:1.3rem;transition:all .3s}
+.ii:hover{border-color:var(--purple);box-shadow:0 0 18px rgba(204,0,255,.18)}
+.contact-method{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid rgba(204,0,255,.25);background:rgba(204,0,255,.04);margin-bottom:.8rem;text-decoration:none;color:var(--white);transition:all .3s}
+.contact-method:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(0,255,255,.15);transform:translateX(4px)}
+.cm-icon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:1px solid rgba(204,0,255,.3);flex-shrink:0}
+.cm-label{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem}
+.cm-val{font-size:.85rem;font-weight:600}
+.cm-arrow{color:var(--cyan);font-size:.9rem;margin-left:auto;text-shadow:0 0 8px var(--cyan)}
+.legal-content h3{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:.05em;margin:1.4rem 0 .5rem;color:var(--cyan)}
+.legal-content p{font-size:.81rem;color:var(--muted);line-height:1.8;margin-bottom:.7rem}
+.sf{border-top:1px solid rgba(204,0,255,.3);padding:1.3rem 1.8rem;display:flex;justify-content:space-between;align-items:center;background:rgba(6,4,26,.97);box-shadow:0 -1px 30px rgba(204,0,255,.12)}
+.fl2{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.15em;cursor:pointer;text-shadow:0 0 15px var(--cyan)}
+.fl2 em{color:var(--cyan);font-style:normal}
+.flinks{display:flex;gap:1rem;flex-wrap:wrap}
+.flinks a{color:var(--muted);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .25s}
+.flinks a:hover{color:var(--purple);text-shadow:0 0 10px var(--purple)}
+.fc{font-size:.62rem;color:var(--muted)}
+.a1{opacity:0;animation:fadeUp .7s .1s forwards}
+.a2{opacity:0;animation:fadeUp .7s .3s forwards}
+.a3{opacity:0;animation:fadeUp .7s .5s forwards}
+.a4{opacity:0;animation:fadeUp .7s .7s forwards}
+#wa-float{position:fixed;bottom:1.5rem;right:1.5rem;z-index:500;width:54px;height:54px;background:linear-gradient(135deg,#25d366,#128c7e);border-radius:50%;display:none;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;box-shadow:0 0 25px rgba(37,211,102,.5);transition:all .3s;text-decoration:none}
+#wa-float:hover{transform:scale(1.1);box-shadow:0 0 40px rgba(37,211,102,.7)}
+#app.on #wa-float{display:flex}
+</style>
+</head>
+<body>
+<canvas id="sc"></canvas>
+<div id="intro">
+  <canvas id="ic"></canvas>
+  <div class="il">Edge<em>.</em>Digital</div>
+  <div class="it">Creative Technology Agency</div>
+  <div class="iicons">
+    <div class="iic" id="i0">&#127916;</div><div class="iic" id="i1">&#10022;</div><div class="iic" id="i2">&#129302;</div><div class="iic" id="i3">&#9889;</div><div class="iic" id="i4">&#128197;</div>
+  </div>
+  <div class="ibar"><div class="ibf" id="ibf"></div></div>
+</div>
+<a id="wa-float" href="https://wa.me/19724395411" target="_blank" title="Chat on WhatsApp">&#128172;</a>
+<div id="app">
+  <nav>
+    <div class="logo" onclick="go('home')">Edge<em>.</em>Digital</div>
+    <ul class="nl">
+      <li><a onclick="go('services-page')" id="ns">Services</a></li>
+      <li><a onclick="go('pricing-page')" id="npr">Pricing</a></li>
+      <li><a onclick="go('ai-page')" id="nai">AI Agents</a></li>
+      <li><a onclick="go('portfolio-page')" id="npo">Work</a></li>
+      <li><a onclick="go('process-page')" id="npc">Process</a></li>
+      <li><a onclick="go('about-page')" id="nab">About</a></li>
+      <li><a onclick="go('faq-page')" id="nfq">FAQ</a></li>
+      <li><a onclick="go('blog-page')" id="nbl">Blog</a></li>
+      <li><a onclick="go('contact-page')" id="nco">Contact</a></li>
+    </ul>
+    <button class="ncta" onclick="go('contact-page')">Get Started</button>
+  </nav>
+  <div id="pages">
+
+    <!-- HOME -->
+    <div class="page active" id="home">
+      <div style="min-height:85vh;display:flex;flex-direction:column;justify-content:center;padding:0 2rem;overflow:hidden">
+        <div class="ey a1">Creative Technology Agency</div>
+        <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(3.8rem,9.5vw,8rem);line-height:.9;letter-spacing:.02em" class="a2">
+          <div>WE CREATE</div><div class="ot">THE <span class="gc">EDGE</span></div><div>YOU NEED</div>
+        </h1>
+        <p style="max-width:440px;font-size:.91rem;line-height:1.78;color:var(--muted);margin:1.4rem 0 1.9rem" class="a3">Content creation, video production, branding &amp; AI agents that work 24/7 &mdash; like a real receptionist, without the salary.</p>
+        <div style="display:flex;gap:.9rem;flex-wrap:wrap" class="a4">
+          <button class="bp" onclick="go('contact-page')">Start a Project</button>
+          <button class="bg" onclick="go('pricing-page')">See Pricing</button>
+          <a href="https://wa.me/19724395411" target="_blank" style="text-decoration:none"><button class="bg" style="border-color:rgba(37,211,102,.5);color:#25d366">&#128172; WhatsApp Us</button></a>
+        </div>
+      </div>
+      <div class="sr">
+        <div class="stt"><div class="sn">200+</div><div class="sl">Projects Delivered</div></div>
+        <div class="stt"><div class="sn">50+</div><div class="sl">Brands Elevated</div></div>
+        <div class="stt"><div class="sn">24/7</div><div class="sl">AI Reception</div></div>
+        <div class="stt"><div class="sn">98%</div><div class="sl">Client Retention</div></div>
+      </div>
+      <div class="mqw"><div class="mqt">
+        <div class="mi"><span class="md"></span>VIDEO EDITING</div><div class="mi"><span class="md"></span>AI AGENTS</div><div class="mi"><span class="md"></span>CONTENT CREATION</div><div class="mi"><span class="md"></span>MOTION GRAPHICS</div><div class="mi"><span class="md"></span>BRAND IDENTITY</div><div class="mi"><span class="md"></span>CONTENT CALENDARS</div><div class="mi"><span class="md"></span>AI RECEPTIONISTS</div><div class="mi"><span class="md"></span>SOCIAL MEDIA</div>
+        <div class="mi"><span class="md"></span>VIDEO EDITING</div><div class="mi"><span class="md"></span>AI AGENTS</div><div class="mi"><span class="md"></span>CONTENT CREATION</div><div class="mi"><span class="md"></span>MOTION GRAPHICS</div><div class="mi"><span class="md"></span>BRAND IDENTITY</div><div class="mi"><span class="md"></span>CONTENT CALENDARS</div><div class="mi"><span class="md"></span>AI RECEPTIONISTS</div><div class="mi"><span class="md"></span>SOCIAL MEDIA</div>
+      </div></div>
+      <div style="padding:3.5rem 2rem">
+        <div class="ey">What We Do</div>
+        <h2 class="st">SERVICES THAT <span class="gp">MOVE PEOPLE</span></h2>
+        <div class="sg">
+          <div class="sc" onclick="showSvc(0)"><div class="snum">01</div><span class="sico">&#127916;</span><div class="snm">Video Production</div><p class="sds">Cinematic editing that turns raw footage into unforgettable brand stories.</p></div>
+          <div class="sc" onclick="showSvc(1)"><div class="snum">02</div><span class="sico">&#10022;</span><div class="snm">Content Creation</div><p class="sds">Strategic posts, graphics &amp; copy crafted to grow your audience.</p></div>
+          <div class="sc" onclick="showSvc(2)"><div class="snum">03</div><span class="sico">&#9672;</span><div class="snm">Brand Identity</div><p class="sds">Logos and visual systems that make your brand unforgettable.</p></div>
+          <div class="sc" onclick="showSvc(3)"><div class="snum">04</div><span class="sico">&#9889;</span><div class="snm">Motion Graphics</div><p class="sds">Animated assets that make your content look premium.</p></div>
+          <div class="sc" onclick="showSvc(4)"><div class="snum">05</div><span class="sico">&#129302;</span><div class="snm">AI Receptionist</div><p class="sds">AI agents that book appointments &amp; manage leads 24/7.</p></div>
+          <div class="sc" onclick="showSvc(5)"><div class="snum">06</div><span class="sico">&#128197;</span><div class="snm">Content Strategy</div><p class="sds">Full-funnel calendars planned, produced &amp; published.</p></div>
+        </div>
+        <div style="margin-top:1.3rem;display:flex;gap:.9rem;flex-wrap:wrap">
+          <button class="bg" onclick="go('services-page')">All Services &rarr;</button>
+          <button class="bg" onclick="go('pricing-page')">Pricing &rarr;</button>
+          <button class="bg" onclick="go('portfolio-page')">Our Work &rarr;</button>
+          <button class="bg" onclick="go('ai-page')">AI Agents &rarr;</button>
+          <button class="bg" onclick="go('process-page')">Process &rarr;</button>
+          <button class="bg" onclick="go('about-page')">About &rarr;</button>
+          <button class="bg" onclick="go('testimonials-page')">Reviews &rarr;</button>
+          <button class="bg" onclick="go('faq-page')">FAQ &rarr;</button>
+          <button class="bg" onclick="go('careers-page')">Careers &rarr;</button>
+        </div>
+      </div>
+      <div style="padding:2rem 2rem 3.5rem;background:rgba(6,4,26,.7);border-top:1px solid rgba(204,0,255,.2)">
+        <div class="ey">What Clients Say</div>
+        <h2 class="st">TRUSTED BY <span class="gc">BRANDS</span></h2>
+        <div class="tgrid">
+          <div class="tcard"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="ttext">"Edge Digital completely transformed our social media. Engagement went up 3x in the first month."</p><div class="tname">Sarah M.</div><div class="trole">CEO, Bloom Skincare</div></div>
+          <div class="tcard"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="ttext">"The AI receptionist books 40+ appointments a week on autopilot. Absolute game changer."</p><div class="tname">James T.</div><div class="trole">Owner, FitLife Studio</div></div>
+          <div class="tcard"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="ttext">"Our brand videos now look like we spent 10x more. Insane quality for the price."</p><div class="tname">Priya K.</div><div class="trole">Marketing Director, NovaTech</div></div>
+        </div>
+        <div style="margin-top:1.3rem"><button class="bg" onclick="go('testimonials-page')">Read All Reviews &rarr;</button></div>
+      </div>
+      <div style="padding:3rem 2rem 5rem;text-align:center;background:radial-gradient(ellipse at center,rgba(136,0,255,.2) 0%,rgba(0,255,255,.06) 50%,transparent 70%)">
+        <div class="ey" style="justify-content:center">Ready?</div>
+        <h2 class="st">LET'S BUILD YOUR <span class="gc">EDGE</span></h2>
+        <p style="color:var(--muted);max-width:380px;margin:.6rem auto 1.8rem;line-height:1.7;font-size:.87rem">Reach out via WhatsApp, email, or fill in the form &mdash; we respond within 24 hours.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <button class="bp" onclick="go('contact-page')">Get In Touch &rarr;</button>
+          <a href="https://wa.me/19724395411" target="_blank" style="text-decoration:none"><button class="bg" style="border-color:rgba(37,211,102,.5);color:#25d366">&#128172; WhatsApp</button></a>
+        </div>
+      </div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('services-page')">Services</a><a onclick="go('pricing-page')">Pricing</a><a onclick="go('ai-page')">AI</a><a onclick="go('portfolio-page')">Work</a><a onclick="go('process-page')">Process</a><a onclick="go('about-page')">About</a><a onclick="go('blog-page')">Blog</a><a onclick="go('faq-page')">FAQ</a><a onclick="go('contact-page')">Contact</a><a onclick="go('legal-page')">Legal</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="page" id="services-page">
+      <div style="padding:3.5rem 2rem 2rem"><button class="bk" onclick="go('home')">&larr; Home</button><div class="ey">What We Offer</div><h2 class="st">OUR <span class="gc">SERVICES</span></h2><p class="sub">Click any service for full details. <span style="color:var(--cyan);cursor:pointer" onclick="go('pricing-page')">View pricing &rarr;</span></p></div>
+      <div class="sg" style="margin:0 2rem 3rem">
+        <div class="sc" onclick="showSvc(0)"><div class="snum">01</div><span class="sico">&#127916;</span><div class="snm">Video Production</div><p class="sds">Reels, ads, brand films. Every frame crafted to stop the scroll.</p></div>
+        <div class="sc" onclick="showSvc(1)"><div class="snum">02</div><span class="sico">&#10022;</span><div class="snm">Content Creation</div><p class="sds">Posts, graphics &amp; captions. Strategic content crafted daily.</p></div>
+        <div class="sc" onclick="showSvc(2)"><div class="snum">03</div><span class="sico">&#9672;</span><div class="snm">Brand Identity</div><p class="sds">Logos, design systems &amp; visual language. Built to last.</p></div>
+        <div class="sc" onclick="showSvc(3)"><div class="snum">04</div><span class="sico">&#9889;</span><div class="snm">Motion Graphics</div><p class="sds">Animated intros, brand kits &amp; transitions. Premium look.</p></div>
+        <div class="sc" onclick="showSvc(4)"><div class="snum">05</div><span class="sico">&#129302;</span><div class="snm">AI Receptionist</div><p class="sds">Custom AI agents that book appointments &amp; capture leads 24/7.</p></div>
+        <div class="sc" onclick="showSvc(5)"><div class="snum">06</div><span class="sico">&#128197;</span><div class="snm">Content Strategy</div><p class="sds">Full-funnel content calendars planned, produced &amp; published.</p></div>
+      </div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('pricing-page')">Pricing</a><a onclick="go('ai-page')">AI Agents</a><a onclick="go('contact-page')">Contact</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- SERVICE DETAIL -->
+    <div class="page" id="svc-detail">
+      <div style="padding:3.5rem 2rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
+        <div>
+          <button class="bk" onclick="go('services-page')">&larr; All Services</button>
+          <div style="width:75px;height:75px;border:1px solid rgba(204,0,255,.45);display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:1.4rem;position:relative;box-shadow:0 0 25px rgba(204,0,255,.25)"><span id="di"></span><div style="position:absolute;bottom:-1px;right:-1px;width:11px;height:11px;background:var(--purple);box-shadow:0 0 10px var(--purple)"></div></div>
+          <div class="ey" id="dnum">Service 01</div>
+          <h2 class="st" id="dtitle"></h2>
+          <p style="color:var(--muted);font-size:.87rem;line-height:1.75;margin-bottom:1.6rem" id="dsub"></p>
+          <div style="display:flex;gap:.9rem;flex-wrap:wrap"><button class="bp" onclick="go('contact-page')">Get Started</button><button class="bg" onclick="go('pricing-page')">See Pricing</button></div>
+        </div>
+        <div class="nc" style="padding:1.7rem"><div style="font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem">Quick Facts</div><div id="dfacts"></div></div>
+      </div>
+      <div style="padding:2.2rem 2rem;background:rgba(6,4,26,.7);border-top:1px solid rgba(204,0,255,.15);border-bottom:1px solid rgba(204,0,255,.15)">
+        <div class="ey">What's Included</div><h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:.05em">EVERYTHING YOU NEED</h3>
+        <div class="ig" id="dinc"></div>
+      </div>
+      <div style="padding:3rem 2rem 4rem;text-align:center;background:radial-gradient(ellipse at center,rgba(136,0,255,.12) 0%,transparent 65%)">
+        <h2 class="st">READY TO GET <span class="gc">STARTED?</span></h2>
+        <div style="display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem"><button class="bp" onclick="go('contact-page')">Start a Project</button><button class="bg" onclick="go('pricing-page')">View Pricing</button></div>
+      </div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('services-page')">Services</a><a onclick="go('pricing-page')">Pricing</a><a onclick="go('contact-page')">Contact</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- PRICING -->
+    <div class="page" id="pricing-page">
+      <div style="padding:3.5rem 2rem 2rem"><button class="bk" onclick="go('home')">&larr; Home</button><div class="ey">Transparent Pricing</div><h2 class="st">SIMPLE, CLEAR <span class="gc">PACKAGES</span></h2><p class="sub">No hidden fees. No surprises. Pick the package that fits your business.</p>
+        <div class="pgrid">
+          <div class="pcard"><div class="pbadge" style="color:var(--cyan);border-color:rgba(0,255,255,.35)">Social Media</div><div class="pname">Starter</div><div class="pprice">$499</div><div class="pmo">/ month</div><ul class="pfeat"><li>Social media management</li><li>Content creation &amp; posting</li><li>Graphics &amp; captions</li><li>Content calendar</li><li>Monthly performance report</li><li>Up to 2 platforms</li></ul><button class="bg" style="width:100%;text-align:center" onclick="go('contact-page')">Get Started &rarr;</button></div>
+          <div class="pcard feat"><div class="pbadge" style="color:var(--purple);border-color:rgba(204,0,255,.5);text-shadow:0 0 10px var(--purple)">&#11088; Most Popular</div><div class="pname">AI Receptionist</div><div class="pprice">$699</div><div class="pmo">/ month</div><ul class="pfeat"><li>Custom AI agent trained on your biz</li><li>24/7 appointment booking</li><li>Google Calendar integration</li><li>Google Sheets auto-logging</li><li>WhatsApp &amp; web chat</li><li>Lead capture &amp; follow-ups</li><li>Monthly support &amp; optimization</li></ul><button class="bp" style="width:100%;text-align:center" onclick="go('contact-page')">Get Started &rarr;</button></div>
+          <div class="pcard"><div class="pbadge" style="color:var(--pink);border-color:rgba(255,0,187,.35);text-shadow:0 0 10px var(--pink)">Best Value</div><div class="pname">Full Suite</div><div class="pprice">$1,199</div><div class="pmo">/ month &mdash; everything included</div><ul class="pfeat"><li>Video editing &amp; production</li><li>Content creation &amp; strategy</li><li>Brand identity &amp; design</li><li>Motion graphics</li><li>Content calendar management</li><li>Social media handling</li><li>Monthly strategy calls</li><li>Priority support</li></ul><button class="bp" style="width:100%;text-align:center;background:linear-gradient(135deg,var(--purple),var(--pink))" onclick="go('contact-page')">Get Started &rarr;</button></div>
+        </div>
+      </div>
+      <div style="padding:2rem 2rem 3rem;background:rgba(6,4,26,.7);border-top:1px solid rgba(204,0,255,.15);margin-top:1.5rem">
+        <div class="ey">Need Something Custom?</div><h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;margin-bottom:.7rem">WE'LL BUILD A PACKAGE <span class="gp">JUST FOR YOU</span></h3>
+        <p style="color:var(--muted);font-size:.86rem;line-height:1.75;max-width:480px;margin-bottom:1.3rem">Tell us what you need and we'll put together a custom quote &mdash; no pressure.</p>
+        <div style="display:flex;gap:.9rem;flex-wrap:wrap">
+          <button class="bp" onclick="go('contact-page')">Get a Custom Quote &rarr;</button>
+          <a href="https://wa.me/19724395411" target="_blank" style="text-decoration:none"><button class="bg" style="border-color:rgba(37,211,102,.5);color:#25d366">&#128172; WhatsApp Us</button></a>
+        </div>
+      </div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('services-page')">Services</a><a onclick="go('ai-page')">AI Agents</a><a onclick="go('contact-page')">Contact</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- AI AGENTS -->
+    <div class="page" id="ai-page">
+      <div style="padding:3.5rem 2rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center">
+        <div>
+          <button class="bk" onclick="go('home')">&larr; Home</button>
+          <div class="ey">AI Technology</div><h2 class="st">YOUR 24/7<br><span class="gp">AI RECEPTIONIST</span></h2>
+          <p class="sub">Intelligent agents that handle your full customer journey &mdash; from first message to confirmed appointment. Zero human intervention needed.</p>
+          <div style="background:rgba(0,255,255,.07);border:1px solid rgba(0,255,255,.3);padding:.9rem 1.2rem;margin-bottom:1.3rem;box-shadow:0 0 20px rgba(0,255,255,.08)"><div style="font-family:'Bebas Neue',sans-serif;font-size:1.9rem;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent">$699<span style="font-size:.9rem;opacity:.7">/mo</span></div><div style="font-size:.73rem;color:var(--muted);margin-top:.15rem">Full setup &middot; Ongoing support &amp; optimization included</div></div>
+          <div style="display:flex;gap:.9rem;flex-wrap:wrap"><button class="bp" onclick="go('contact-page')">Build My AI Agent</button><button class="bg" onclick="go('pricing-page')">Full Pricing</button></div>
+        </div>
+        <div class="ow">
+          <div class="ring r1"><div class="rdot" style="background:var(--cyan);box-shadow:0 0 16px var(--cyan),0 0 32px var(--cyan)"></div></div>
+          <div class="ring r2"><div class="rdot" style="background:var(--purple);box-shadow:0 0 16px var(--purple),0 0 32px var(--purple)"></div></div>
+          <div class="ring r3"><div class="rdot" style="background:var(--pink);box-shadow:0 0 16px var(--pink),0 0 32px var(--pink)"></div></div>
+          <div class="orb"></div>
+        </div>
+      </div>
+      <div style="padding:2.2rem 2rem;background:rgba(6,4,26,.7);border-top:1px solid rgba(204,0,255,.15);border-bottom:1px solid rgba(204,0,255,.15)">
+        <div class="ey">How It Works</div><h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;margin-bottom:1.5rem">THE FULL FLOW</h3>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative">
+          <div style="position:absolute;top:21px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--purple),transparent);box-shadow:0 0 8px var(--cyan)"></div>
+          <div style="text-align:center;padding:.4rem"><div style="width:42px;height:42px;border-radius:50%;border:1px solid rgba(0,255,255,.45);background:var(--deep);display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;font-family:'Bebas Neue',sans-serif;font-size:.9rem;color:var(--cyan);position:relative;z-index:1;box-shadow:0 0 14px rgba(0,255,255,.18)">01</div><div style="font-size:.73rem;font-weight:600;margin-bottom:.2rem">Customer Reaches Out</div><p style="font-size:.65rem;color:var(--muted)">Via WhatsApp or web</p></div>
+          <div style="text-align:center;padding:.4rem"><div style="width:42px;height:42px;border-radius:50%;border:1px solid rgba(0,255,255,.45);background:var(--deep);display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;font-family:'Bebas Neue',sans-serif;font-size:.9rem;color:var(--cyan);position:relative;z-index:1;box-shadow:0 0 14px rgba(0,255,255,.18)">02</div><div style="font-size:.73rem;font-weight:600;margin-bottom:.2rem">AI Qualifies Lead</div><p style="font-size:.65rem;color:var(--muted)">Asks smart questions</p></div>
+          <div style="text-align:center;padding:.4rem"><div style="width:42px;height:42px;border-radius:50%;border:1px solid rgba(0,255,255,.45);background:var(--deep);display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;font-family:'Bebas Neue',sans-serif;font-size:.9rem;color:var(--cyan);position:relative;z-index:1;box-shadow:0 0 14px rgba(0,255,255,.18)">03</div><div style="font-size:.73rem;font-weight:600;margin-bottom:.2rem">Books Appointment</div><p style="font-size:.65rem;color:var(--muted)">Google Calendar sync</p></div>
+          <div style="text-align:center;padding:.4rem"><div style="width:42px;height:42px;border-radius:50%;border:1px solid rgba(0,255,255,.45);background:var(--deep);display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;font-family:'Bebas Neue',sans-serif;font-size:.9rem;color:var(--cyan);position:relative;z-index:1;box-shadow:0 0 14px rgba(0,255,255,.18)">04</div><div style="font-size:.73rem;font-weight:600;margin-bottom:.2rem">Logs All Data</div><p style="font-size:.65rem;color:var(--muted)">Auto to Google Sheets</p></div>
+          <div style="text-align:center;padding:.4rem"><div style="width:42px;height:42px;border-radius:50%;border:1px solid rgba(0,255,255,.45);background:var(--deep);display:flex;align-items:center;justify-content:center;margin:0 auto .8rem;font-family:'Bebas Neue',sans-serif;font-size:.9rem;color:var(--cyan);position:relative;z-index:1;box-shadow:0 0 14px rgba(0,255,255,.18)">05</div><div style="font-size:.73rem;font-weight:600;margin-bottom:.2rem">Sends Confirmation</div><p style="font-size:.65rem;color:var(--muted)">Auto reminders sent</p></div>
+        </div>
+      </div>
+      <div style="padding:3rem 2rem 4rem;text-align:center;background:radial-gradient(ellipse at center,rgba(136,0,255,.15) 0%,transparent 65%)">
+        <h2 class="st">GET YOUR <span class="gp">AI AGENT</span> BUILT TODAY</h2>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem">
+          <button class="bp" onclick="go('contact-page')">Let's Build It &rarr;</button>
+          <a href="https://wa.me/19724395411" target="_blank" style="text-decoration:none"><button class="bg" style="border-color:rgba(37,211,102,.5);color:#25d366">&#128172; WhatsApp Us</button></a>
+        </div>
+      </div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('services-page')">Services</a><a onclick="go('pricing-page')">Pricing</a><a onclick="go('contact-page')">Contact</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- PORTFOLIO -->
+    <div class="page" id="portfolio-page">
+      <div style="padding:3.5rem 2rem 2rem"><button class="bk" onclick="go('home')">&larr; Home</button><div class="ey">Our Work</div><h2 class="st">PROJECTS THAT <span class="gp">SPEAK LOUD</span></h2><p class="sub">A selection of work we're proud of. Every project tells a story.</p></div>
+      <div class="pgal" style="margin:0 2rem 3rem">
+        <div class="pitem"><div class="ptag">Video Production</div><div class="pthumb">&#127916;</div><div class="ptitle">Velocity Fitness Rebrand</div><p class="pdesc">Full brand video suite &mdash; 6 reels, 2 ads, 1 brand film. 500K+ views in 30 days.</p></div>
+        <div class="pitem"><div class="ptag">AI Receptionist</div><div class="pthumb">&#129302;</div><div class="ptitle">LuxSpa Booking Agent</div><p class="pdesc">AI agent handling 60+ bookings/week. Google Cal &amp; Sheets integration.</p></div>
+        <div class="pitem"><div class="ptag">Brand Identity</div><div class="pthumb">&#9672;</div><div class="ptitle">NovaTech Visual System</div><p class="pdesc">Logo, brand guide, motion kit &amp; full social media setup for a SaaS startup.</p></div>
+        <div class="pitem"><div class="ptag">Content Strategy</div><div class="pthumb">&#128197;</div><div class="ptitle">Bloom Skincare Growth</div><p class="pdesc">12-month content calendar + daily posting. 3x engagement growth in 60 days.</p></div>
+        <div class="pitem"><div class="ptag">Motion Graphics</div><div class="pthumb">&#9889;</div><div class="ptitle">PulseApp Launch Kit</div><p class="pdesc">Animated logo, intro/outro, Instagram templates &amp; product demo animation.</p></div>
+        <div class="pitem"><div class="ptag">Full Suite</div><div class="pthumb">&#10022;</div><div class="ptitle">RealEstate Pro Package</div><p class="pdesc">Video, AI receptionist, content strategy &amp; brand identity &mdash; all in one.</p></div>
+      </div>
+      <div style="padding:2.5rem 2rem 4rem;text-align:center;border-top:1px solid rgba(204,0,255,.15)"><h2 class="st">WANT RESULTS <span class="gc">LIKE THESE?</span></h2><button class="bp" style="margin-top:1.3rem" onclick="go('contact-page')">Start Your Project &rarr;</button></div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('services-page')">Services</a><a onclick="go('pricing-page')">Pricing</a><a onclick="go('contact-page')">Contact</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="page" id="testimonials-page">
+      <div style="padding:3.5rem 2rem 2rem"><button class="bk" onclick="go('home')">&larr; Home</button><div class="ey">Social Proof</div><h2 class="st">WHAT CLIENTS <span class="gc">SAY</span></h2></div>
+      <div style="padding:0 2rem 4rem">
+        <div class="tgrid">
+          <div class="tcard"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="ttext">"Edge Digital completely transformed our social media. Engagement went up 3x within the first month. Worth every penny."</p><div class="tname">Sarah M.</div><div class="trole">CEO, Bloom Skincare</div></div>
+          <div class="tcard"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="ttext">"The AI receptionist books 40+ appointments a week on autopilot. It's genuinely like having a full-time employee."</p><div class="tname">James T.</div><div class="trole">Owner, FitLife Studio</div></div>
+          <div class="tcard"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="ttext">"Our brand videos look like we spent 10x more. We get compliments on them daily."</p><div class="tname">Priya K.</div><div class="trole">Marketing Director, NovaTech</div></div>
+          <div class="tcard"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="ttext">"We went from 800 to 12,000 followers in 3 months. The content strategy Edge built is a blueprint I wish I had years ago."</p><div class="tname">Marcus L.</div><div class="trole">Founder, PulseApp</div></div>
+          <div class="tcard"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="ttext">"Professional, fast, and genuinely invested in our success. The Full Suite package paid for itself in the first 6 weeks."</p><div class="tname">Diana R.</div><div class="trole">Owner, LuxSpa</div></div>
+          <div class="tcard"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="ttext">"The AI agent handles everything &mdash; bookings, FAQs, follow-ups. My team now focuses on doing the work."</p><div class="tname">Alex C.</div><div class="trole">Director, RealEstate Pro</div></div>
+        </div>
+        <div style="margin-top:2.5rem;padding:2rem;background:var(--card);border:1px solid rgba(204,0,255,.25);text-align:center">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:3rem;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent">4.9 / 5.0</div>
+          <div style="font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:.3rem 0 .8rem">Average Rating Across All Clients</div>
+          <div style="color:var(--cyan);font-size:1.2rem;text-shadow:0 0 10px var(--cyan)">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        </div>
+      </div>
+      <div style="padding:3rem 2rem 4rem;text-align:center;border-top:1px solid rgba(204,0,255,.15)"><h2 class="st">JOIN OUR <span class="gc">HAPPY CLIENTS</span></h2><button class="bp" style="margin-top:1.3rem" onclick="go('contact-page')">Get Started Today &rarr;</button></div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('services-page')">Services</a><a onclick="go('pricing-page')">Pricing</a><a onclick="go('contact-page')">Contact</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- PROCESS -->
+    <div class="page" id="process-page">
+      <div style="padding:3.5rem 2rem 2.5rem"><button class="bk" onclick="go('home')">&larr; Home</button><div class="ey">How We Work</div><h2 class="st">OUR <span class="gc">PROCESS</span></h2><p class="sub">From the first call to final delivery &mdash; here's exactly what working with Edge Digital looks like.</p></div>
+      <div style="padding:0 2rem 4rem">
+        <div class="pti"><div class="ptnw"><div class="ptnum">01</div><div class="ptline"></div></div><div style="padding-top:.5rem"><div class="ptlbl">Week 1</div><div class="pttitle">Discovery &amp; Strategy</div><p class="ptdesc">We deep-dive into your brand, audience, goals &amp; competitors. We define a clear direction before touching a single pixel.</p><div class="tags"><span class="tag">Brand Audit</span><span class="tag">Research</span><span class="tag">Goal Setting</span><span class="tag">Competitor Analysis</span></div></div></div>
+        <div class="pti"><div class="ptnw"><div class="ptnum">02</div><div class="ptline"></div></div><div style="padding-top:.5rem"><div class="ptlbl">Week 1&ndash;2</div><div class="pttitle">Creative Direction</div><p class="ptdesc">We map out your content calendar, AI blueprint, and creative brief. Every deliverable defined and approved before production.</p><div class="tags"><span class="tag">Content Calendar</span><span class="tag">AI Blueprint</span><span class="tag">Creative Brief</span></div></div></div>
+        <div class="pti"><div class="ptnw"><div class="ptnum">03</div><div class="ptline"></div></div><div style="padding-top:.5rem"><div class="ptlbl">Week 2&ndash;4</div><div class="pttitle">Production</div><p class="ptdesc">Editing videos, designing graphics, building AI agents, creating content. Regular updates throughout.</p><div class="tags"><span class="tag">Video Editing</span><span class="tag">Design</span><span class="tag">AI Development</span><span class="tag">Copywriting</span></div></div></div>
+        <div class="pti"><div class="ptnw"><div class="ptnum">04</div><div class="ptline"></div></div><div style="padding-top:.5rem"><div class="ptlbl">Week 4</div><div class="pttitle">Review &amp; Revisions</div><p class="ptdesc">You review everything. We revise until you're fully satisfied. We don't stop until it's right.</p><div class="tags"><span class="tag">Client Review</span><span class="tag">Revisions</span><span class="tag">QA</span></div></div></div>
+        <div class="pti"><div class="ptnw"><div class="ptnum">05</div></div><div style="padding-top:.5rem"><div class="ptlbl">Ongoing</div><div class="pttitle">Launch &amp; Scale</div><p class="ptdesc">Deploy, analyze, optimize &mdash; every month. We keep pushing your results higher.</p><div class="tags"><span class="tag">Deployment</span><span class="tag">Analytics</span><span class="tag">Optimization</span><span class="tag">Monthly Reports</span></div></div></div>
+      </div>
+      <div style="padding:3rem 2rem 4rem;text-align:center;border-top:1px solid rgba(204,0,255,.15)"><h2 class="st">READY TO <span class="gc">BEGIN?</span></h2><div style="display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-top:1.3rem"><button class="bp" onclick="go('contact-page')">Start the Process &rarr;</button><button class="bg" onclick="go('pricing-page')">See Pricing</button></div></div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('services-page')">Services</a><a onclick="go('pricing-page')">Pricing</a><a onclick="go('contact-page')">Contact</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="page" id="about-page">
+      <div style="padding:3.5rem 2rem 2rem;display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center">
+        <div><button class="bk" onclick="go('home')">&larr; Home</button><div class="ey">Who We Are</div><h2 class="st">WE ARE<br><span class="gp">EDGE DIGITAL</span></h2><p style="color:var(--muted);font-size:.87rem;line-height:1.78;max-width:460px;margin-bottom:1.1rem">A creative technology agency helping businesses dominate online through powerful content, stunning visuals, and intelligent automation.</p><p style="color:var(--muted);font-size:.85rem;line-height:1.78;max-width:460px;margin-bottom:1.7rem">One mission: give every business access to the content and technology that used to only be available to the biggest players.</p><div style="display:flex;gap:.9rem;flex-wrap:wrap"><button class="bp" onclick="go('contact-page')">Work With Us</button><button class="bg" onclick="go('careers-page')">We're Hiring</button></div></div>
+        <div class="avis"><div class="avt">EDGE</div><div class="aacc"></div><div style="position:absolute;top:1.1rem;left:1.1rem;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);text-shadow:0 0 12px var(--cyan)">EST. 2024</div></div>
+      </div>
+      <div style="padding:2.2rem 2rem"><div class="ey">Our Values</div><h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;margin-bottom:1.3rem">WHAT DRIVES US</h3>
+        <div class="vg"><div class="vc"><div style="font-size:1.3rem;margin-bottom:.7rem">&#128293;</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;margin-bottom:.5rem">Quality First</div><p style="font-size:.76rem;color:var(--muted);line-height:1.7">We never ship work we're not proud of. Period.</p></div><div class="vc"><div style="font-size:1.3rem;margin-bottom:.7rem">&#9889;</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;margin-bottom:.5rem">Speed &amp; Precision</div><p style="font-size:.76rem;color:var(--muted);line-height:1.7">Fast delivery without ever cutting corners.</p></div><div class="vc"><div style="font-size:1.3rem;margin-bottom:.7rem">&#129309;</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;margin-bottom:.5rem">True Partnership</div><p style="font-size:.76rem;color:var(--muted);line-height:1.7">Your win is our win. Always.</p></div><div class="vc"><div style="font-size:1.3rem;margin-bottom:.7rem">&#128302;</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;margin-bottom:.5rem">Future-Forward</div><p style="font-size:.76rem;color:var(--muted);line-height:1.7">AI isn't a buzzword &mdash; it's what we do daily.</p></div><div class="vc"><div style="font-size:1.3rem;margin-bottom:.7rem">&#128161;</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;margin-bottom:.5rem">Creative Courage</div><p style="font-size:.76rem;color:var(--muted);line-height:1.7">Bland is the enemy. We make work that gets noticed.</p></div><div class="vc"><div style="font-size:1.3rem;margin-bottom:.7rem">&#128200;</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;margin-bottom:.5rem">Results Driven</div><p style="font-size:.76rem;color:var(--muted);line-height:1.7">Everything exists to grow your revenue.</p></div></div>
+      </div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('services-page')">Services</a><a onclick="go('pricing-page')">Pricing</a><a onclick="go('contact-page')">Contact</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- FAQ -->
+    <div class="page" id="faq-page">
+      <div style="padding:3.5rem 2rem 2rem"><button class="bk" onclick="go('home')">&larr; Home</button><div class="ey">Got Questions?</div><h2 class="st">FREQUENTLY ASKED <span class="gc">QUESTIONS</span></h2></div>
+      <div style="padding:0 2rem 4rem;max-width:780px"><div id="faqlist"></div></div>
+      <div style="padding:2.5rem 2rem 4rem;text-align:center;border-top:1px solid rgba(204,0,255,.15)"><h2 class="st">STILL HAVE <span class="gc">QUESTIONS?</span></h2><div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.3rem"><button class="bp" onclick="go('contact-page')">Contact Us &rarr;</button><a href="https://wa.me/19724395411" target="_blank" style="text-decoration:none"><button class="bg" style="border-color:rgba(37,211,102,.5);color:#25d366">&#128172; WhatsApp Us</button></a></div></div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('pricing-page')">Pricing</a><a onclick="go('services-page')">Services</a><a onclick="go('contact-page')">Contact</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- BLOG -->
+    <div class="page" id="blog-page">
+      <div style="padding:3.5rem 2rem 2rem"><button class="bk" onclick="go('home')">&larr; Home</button><div class="ey">Resources</div><h2 class="st">INSIGHTS &amp; <span class="gc">STRATEGIES</span></h2><p class="sub">Tips, tactics and ideas to grow your brand online.</p></div>
+      <div style="padding:0 2rem 4rem"><div class="bgrid">
+        <div class="bcard"><div class="bthumb">&#129302;</div><div class="bcat">AI &amp; Automation</div><div class="btitle">Why Every Business Needs an AI Receptionist in 2025</div><p class="bexc">How AI agents are replacing traditional receptionists and saving businesses thousands per month...</p></div>
+        <div class="bcard"><div class="bthumb">&#128241;</div><div class="bcat">Social Media</div><div class="btitle">The Content Calendar Formula That Tripled Our Client's Reach</div><p class="bexc">The exact strategy we use to plan and execute content that consistently performs...</p></div>
+        <div class="bcard"><div class="bthumb">&#127916;</div><div class="bcat">Video</div><div class="btitle">How to Make Brand Videos Look Cinematic on Any Budget</div><p class="bexc">Professional video doesn't require a huge budget. Techniques our editors use on every project...</p></div>
+        <div class="bcard"><div class="bthumb">&#9672;</div><div class="bcat">Branding</div><div class="btitle">5 Brand Identity Mistakes That Are Costing You Clients</div><p class="bexc">Your brand identity is your first impression. Here's what most businesses get wrong...</p></div>
+        <div class="bcard"><div class="bthumb">&#9889;</div><div class="bcat">Motion Graphics</div><div class="btitle">Motion Graphics: The Secret Weapon of Top-Performing Content</div><p class="bexc">Adding animation to your content doesn't have to be expensive. Here's how to start...</p></div>
+        <div class="bcard"><div class="bthumb">&#128200;</div><div class="bcat">Growth</div><div class="btitle">From 800 to 12,000 Followers: The Exact Strategy We Used</div><p class="bexc">A real case study &mdash; the content plan, posting frequency, and format breakdown...</p></div>
+      </div></div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('services-page')">Services</a><a onclick="go('contact-page')">Contact</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- CAREERS -->
+    <div class="page" id="careers-page">
+      <div style="padding:3.5rem 2rem 2rem"><button class="bk" onclick="go('about-page')">&larr; About</button><div class="ey">Join The Team</div><h2 class="st">WORK AT <span class="gp">EDGE DIGITAL</span></h2><p class="sub">We're a remote-first team of creatives, builders &amp; strategists. If you're obsessed with great work, we want to hear from you.</p></div>
+      <div style="padding:0 2rem 3rem"><div class="jgrid">
+        <div class="jcard" onclick="go('contact-page')"><div><div class="jtitle">Video Editor</div><div class="jmeta"><span class="jbadge">Remote</span><span class="jbadge">Full-time</span><span class="jbadge">Creative</span></div></div><div class="jarrow">&rarr;</div></div>
+        <div class="jcard" onclick="go('contact-page')"><div><div class="jtitle">AI Agent Developer</div><div class="jmeta"><span class="jbadge">Remote</span><span class="jbadge">Full-time</span><span class="jbadge">Tech</span></div></div><div class="jarrow">&rarr;</div></div>
+        <div class="jcard" onclick="go('contact-page')"><div><div class="jtitle">Social Media Manager</div><div class="jmeta"><span class="jbadge">Remote</span><span class="jbadge">Full-time</span><span class="jbadge">Marketing</span></div></div><div class="jarrow">&rarr;</div></div>
+        <div class="jcard" onclick="go('contact-page')"><div><div class="jtitle">Graphic Designer</div><div class="jmeta"><span class="jbadge">Remote</span><span class="jbadge">Freelance</span><span class="jbadge">Design</span></div></div><div class="jarrow">&rarr;</div></div>
+        <div class="jcard" onclick="go('contact-page')"><div><div class="jtitle">Motion Graphics Artist</div><div class="jmeta"><span class="jbadge">Remote</span><span class="jbadge">Freelance</span><span class="jbadge">Creative</span></div></div><div class="jarrow">&rarr;</div></div>
+      </div></div>
+      <div style="padding:2.5rem 2rem 4rem;text-align:center;border-top:1px solid rgba(204,0,255,.15)"><h2 class="st">DON'T SEE YOUR <span class="gc">ROLE?</span></h2><p style="color:var(--muted);max-width:380px;margin:.6rem auto 1.5rem;font-size:.87rem;line-height:1.7">Send us your portfolio and tell us what you'd bring to the team.</p><button class="bp" onclick="go('contact-page')">Send an Open Application &rarr;</button></div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('about-page')">About</a><a onclick="go('contact-page')">Contact</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- LEGAL -->
+    <div class="page" id="legal-page">
+      <div style="padding:3.5rem 2rem 4rem"><button class="bk" onclick="go('home')">&larr; Home</button><div class="ey">Legal</div><h2 class="st">TERMS &amp; <span class="gc">PRIVACY</span></h2>
+        <div style="display:flex;gap:.9rem;margin-bottom:2rem;flex-wrap:wrap"><button class="bp" id="btn-tos" onclick="showLegal('tos')">Terms of Service</button><button class="bg" id="btn-pp" onclick="showLegal('pp')">Privacy Policy</button></div>
+        <div class="legal-content" id="legal-content" style="max-width:680px"></div>
+      </div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('contact-page')">Contact</a></div><div class="fc">&copy; 2025 Edge Digital</div></footer>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="page" id="contact-page">
+      <div style="padding:3.5rem 2rem;display:grid;grid-template-columns:1fr 1.3fr;gap:3.5rem;align-items:start">
+        <div>
+          <button class="bk" onclick="go('home')">&larr; Home</button>
+          <div class="ey">Get In Touch</div>
+          <h2 class="st">LET'S BUILD <span class="gc">YOUR EDGE</span></h2>
+          <p style="color:var(--muted);font-size:.86rem;line-height:1.75;margin-bottom:1.8rem">Reach out however you prefer &mdash; WhatsApp, email, or fill in the form. We respond within 24 hours.</p>
+          <a href="https://wa.me/19724395411" target="_blank" class="contact-method">
+            <div class="cm-icon" style="border-color:rgba(37,211,102,.4);background:rgba(37,211,102,.08)">&#128172;</div>
+            <div><div class="cm-label">WhatsApp &mdash; Fastest Response</div><div class="cm-val" style="color:#25d366">+1 (972) 439-5411</div></div>
+            <div class="cm-arrow" style="color:#25d366">&rarr;</div>
+          </a>
+          <a href="mailto:edgeddigital@gmail.com" class="contact-method">
+            <div class="cm-icon" style="border-color:rgba(0,255,255,.3);background:rgba(0,255,255,.05)">&#9993;</div>
+            <div><div class="cm-label">Email Us</div><div class="cm-val" style="color:var(--cyan)">edgeddigital@gmail.com</div></div>
+            <div class="cm-arrow">&rarr;</div>
+          </a>
+          <div style="display:flex;align-items:flex-start;gap:.8rem;margin-top:.8rem;padding:.9rem 1.2rem;border:1px solid rgba(204,0,255,.2);background:rgba(204,0,255,.04)">
+            <div style="font-size:1rem;flex-shrink:0">&#9889;</div>
+            <div><div style="font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.12rem">Response Time</div><div style="font-size:.84rem;font-weight:500">Within 24 Hours &mdash; Always</div></div>
+          </div>
+          <div class="dvdr"></div>
+          <p style="font-size:.76rem;color:var(--muted);line-height:1.7">Not sure what you need? Just tell us your challenge and we'll figure it out together.</p>
+        </div>
+        <div class="nc" style="padding:1.9rem">
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.08em;margin-bottom:1.2rem;text-shadow:0 0 10px rgba(204,0,255,.3)">OR FILL IN THE FORM</div>
+          <div class="frow"><div class="fg"><label>First Name</label><input type="text" placeholder="John" id="ffn"></div><div class="fg"><label>Last Name</label><input type="text" placeholder="Smith" id="fln"></div></div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="john@company.com" id="fem"></div>
+          <div class="fg"><label>Phone / WhatsApp (Optional)</label><input type="tel" placeholder="+1 (555) 000-0000" id="fph"></div>
+          <div class="fg"><label>Package / Service</label><select id="fsvc"><option value="">Select...</option><option>Starter &mdash; $499/mo (Social Media)</option><option>AI Receptionist &mdash; $699/mo</option><option>Full Suite &mdash; $1,199/mo</option><option>Custom Quote</option></select></div>
+          <div class="fg"><label>Tell Us About Your Project</label><textarea placeholder="What are you looking to achieve? Tell us about your business and goals..." id="fmsg"></textarea></div>
+          <button class="bp" style="width:100%;text-align:center" onclick="subForm()">Send Message &rarr;</button>
+          <div class="fsuc" id="fsuc">
+            <div style="font-size:1.3rem;margin-bottom:.5rem">&#9989;</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.05em;color:var(--cyan);text-shadow:0 0 18px var(--cyan);margin-bottom:.35rem">MESSAGE SENT!</div>
+            <p style="font-size:.78rem;color:var(--muted)">We'll reply to <strong id="reply-email"></strong> within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="sf"><div class="fl2" onclick="go('home')">Edge<em>.</em>Digital</div><div class="flinks"><a onclick="go('services-page')">Services</a><a onclick="go('pricing-page')">Pricing</a><a onclick="go('ai-page')">AI</a><a onclick="go('process-page')">Process</a><a onclick="go('about-page')">About</a><a onclick="go('faq-page')">FAQ</a><a onclick="go('legal-page')">Legal</a></div><div class="fc">&copy; 2025 Edge Digital &middot; edgeddigital@gmail.com</div></footer>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const SD=[
+  {ico:'&#127916;',num:'01',title:'Video Production',sub:'Cinematic brand stories. Reels, ads, brand films — every frame crafted to stop the scroll.',facts:[['Turnaround','3–7 business days'],['Revisions','Up to 3 rounds'],['Formats','Reels, Ads, Films'],['Delivery','MP4 + Raw files']],inc:[{i:'✂️',t:'Professional Editing',d:'Color grading, cuts, pacing & sound design.'},{i:'🎵',t:'Music & Sound',d:'Licensed music and full audio mixing.'},{i:'✍️',t:'Captions & Text',d:'Branded subtitles and animated text.'},{i:'🎨',t:'Color Grade',d:'Cinematic color correction to your brand palette.'},{i:'📤',t:'Multi-Format',d:'16:9, 9:16, 1:1 — all sizes delivered.'},{i:'🔄',t:'Revisions',d:'Up to 3 revision rounds.'}]},
+  {ico:'&#10022;',num:'02',title:'Content Creation',sub:'Strategic content that builds your audience every day. Posts, graphics, carousels, captions & stories.',facts:[['Delivery','Monthly batches'],['Platforms','IG, TikTok, LinkedIn, FB'],['Includes','Graphics + Captions'],['Turnaround','7–10 days/batch']],inc:[{i:'📱',t:'Social Graphics',d:'Scroll-stopping visuals per platform.'},{i:'✍️',t:'Captions & Copy',d:'Engaging captions in your brand voice.'},{i:'📅',t:'Content Calendar',d:'Full monthly plan.'},{i:'📊',t:'Strategy',d:'Every post has a purpose.'},{i:'🎥',t:'Short-Form Video',d:'Reels and TikTok edits.'},{i:'📈',t:'Monthly Report',d:'Performance recap with insights.'}]},
+  {ico:'&#9672;',num:'03',title:'Brand Identity',sub:'A complete visual identity that is memorable, consistent, and built to last.',facts:[['Deliverables','Logo + Guide + Assets'],['Turnaround','10–14 days'],['Formats','AI, PDF, PNG, SVG'],['Revisions','Up to 3 rounds']],inc:[{i:'🎨',t:'Logo Design',d:'Primary logo + variations.'},{i:'📖',t:'Brand Guidelines',d:'Full PDF brand guide.'},{i:'🖋️',t:'Typography',d:'Font pairing and hierarchy rules.'},{i:'🌈',t:'Color Palette',d:'Hex & RGB codes included.'},{i:'📱',t:'Social Media Kit',d:'Profiles, banners, highlight covers.'},{i:'📄',t:'Stationery',d:'Business card, letterhead & email sig.'}]},
+  {ico:'&#9889;',num:'04',title:'Motion Graphics',sub:'Animated assets that make your content look premium and your brand feel alive.',facts:[['Turnaround','5–10 business days'],['Formats','MP4, MOV, GIF, WebM'],['Revisions','Up to 3 rounds'],['Tools','After Effects + Premiere']],inc:[{i:'🎬',t:'Animated Logo',d:'Custom motion sequence.'},{i:'🎞️',t:'Intro / Outro',d:'Branded video intro and outro.'},{i:'💬',t:'Lower Thirds',d:'Animated name tags and captions.'},{i:'📊',t:'Infographics',d:'Data visualized with animation.'},{i:'✨',t:'Transitions',d:'Custom transitions for your style.'},{i:'📱',t:'Story Templates',d:'Instagram and TikTok templates.'}]},
+  {ico:'&#129302;',num:'05',title:'AI Receptionist',sub:'Custom AI agent trained on your business. Handles appointments, lead capture, and queries 24/7.',facts:[['Setup Time','5–10 business days'],['Availability','24/7, 365 days'],['Channels','WhatsApp, Web, SMS'],['Integrations','Google Calendar + Sheets']],inc:[{i:'🧠',t:'Custom AI Training',d:'Trained on your services & tone.'},{i:'📅',t:'Calendar Sync',d:'Books into Google Calendar in real time.'},{i:'📊',t:'Sheets Logging',d:'Every lead auto-logged.'},{i:'💬',t:'WhatsApp',d:'Deployed where your customers are.'},{i:'🔁',t:'Follow-Up Auto',d:'Confirmations and reminders.'},{i:'⚙️',t:'Ongoing Support',d:'Monthly monitoring & optimization.'}]},
+  {ico:'&#128197;',num:'06',title:'Content Strategy',sub:'A full-funnel strategy built around your business goals. Every piece planned with intention.',facts:[['Delivery','Monthly doc'],['Includes','Calendar + Strategy + Report'],['Platforms','All major platforms'],['Reviews','Monthly calls']],inc:[{i:'🗓️',t:'Monthly Calendar',d:'Complete month-by-month plan.'},{i:'🎯',t:'Audience Strategy',d:'Research into who your customers are.'},{i:'📣',t:'Campaign Planning',d:'Launches & seasonal campaigns.'},{i:'📊',t:'Performance Analysis',d:'Monthly review of results.'},{i:'💡',t:'Content Pillars',d:'Consistent voice & purpose.'},{i:'🤝',t:'Strategy Calls',d:'Monthly 1-on-1 review call.'}]}
+];
+const FAQS=[
+  {q:'How do I get in touch with Edge Digital?',a:'The fastest way is WhatsApp at +1 (972) 439-5411 — just tap the link and message us directly. You can also email edgeddigital@gmail.com or fill in the contact form.'},
+  {q:'How quickly can you start on my project?',a:'Typically within 3–5 business days of signing on. For urgent projects, reach out via WhatsApp and we\'ll accommodate faster timelines.'},
+  {q:'What\'s included in the $499/mo Starter package?',a:'Social media management across 2 platforms — content creation, graphics, captions, hashtag strategy, content calendar, and a monthly performance report.'},
+  {q:'How does the AI Receptionist work?',a:'We build a custom AI agent trained on your business. It\'s deployed on WhatsApp and/or your website, handles conversations, books appointments into your Google Calendar, and logs all customer data to Google Sheets automatically.'},
+  {q:'Do I need to sign a long-term contract?',a:'No. All packages are month-to-month. Cancel anytime with 30 days notice.'},
+  {q:'What\'s included in the Full Suite $1,199/mo package?',a:'Everything — video editing, content creation, brand identity work, motion graphics, content calendar management, social media handling, and monthly strategy calls.'},
+  {q:'Can I get a custom package?',a:'Absolutely. Contact us via WhatsApp or email and we\'ll build a package around exactly what you need.'},
+  {q:'Will the AI agent sound like a real person?',a:'Yes. Your agent is custom-trained on your brand voice, services, and tone. Most customers don\'t realize they\'re talking to an AI.'},
+  {q:'Do you work with businesses outside the US?',a:'Yes, we serve clients worldwide. Our team operates remotely across all time zones.'},
+];
+const LEGAL={
+  tos:'<h3>Terms of Service</h3><p>Last updated: January 2025</p><h3>1. Services</h3><p>Edge Digital provides digital marketing, content creation, video production, brand identity, motion graphics, content strategy, and AI agent development services. By engaging our services, you agree to these terms.</p><h3>2. Payment</h3><p>All packages are billed monthly. Payment is due at the start of each billing cycle.</p><h3>3. Cancellation</h3><p>You may cancel any monthly package with 30 days written notice. One-time projects are non-refundable once production has commenced.</p><h3>4. Ownership</h3><p>Upon full payment, you own all deliverables. Edge Digital retains the right to display work in our portfolio unless otherwise agreed.</p><h3>5. Revisions</h3><p>Each deliverable includes up to 3 revision rounds. Additional revisions may be billed at our hourly rate.</p><h3>6. Contact</h3><p>For any questions, reach us at edgeddigital@gmail.com or WhatsApp +1 (972) 439-5411.</p>',
+  pp:'<h3>Privacy Policy</h3><p>Last updated: January 2025</p><h3>1. Information We Collect</h3><p>We collect information you provide directly — name, email, phone number, and project details when you contact us or use our services.</p><h3>2. How We Use Your Information</h3><p>We use your information to provide our services, communicate about your projects, and improve our offerings. We never sell your data.</p><h3>3. Data Security</h3><p>We use industry-standard security measures. Access is restricted to authorized team members only.</p><h3>4. Contact</h3><p>For any privacy questions, email edgeddigital@gmail.com or WhatsApp +1 (972) 439-5411.</p>'
+};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollTop=0;const m={'services-page':'ns','svc-detail':'ns','pricing-page':'npr','ai-page':'nai','portfolio-page':'npo','process-page':'npc','about-page':'nab','testimonials-page':'nab','careers-page':'nab','faq-page':'nfq','blog-page':'nbl','legal-page':'nbl','contact-page':'nco'};document.querySelectorAll('.nl a').forEach(a=>a.classList.remove('act'));if(m[id]){const e=document.getElementById(m[id]);if(e)e.classList.add('act')}}
+function showSvc(i){const s=SD[i];document.getElementById('di').innerHTML=s.ico;document.getElementById('dnum').textContent='Service '+s.num;document.getElementById('dtitle').textContent=s.title;document.getElementById('dsub').textContent=s.sub;document.getElementById('dfacts').innerHTML=s.facts.map(([k,v])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(204,0,255,.12)"><span style="font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">${k}</span><span style="font-size:.8rem;font-weight:500">${v}</span></div>`).join('');document.getElementById('dinc').innerHTML=s.inc.map(it=>`<div class="ii"><div style="font-size:1.1rem;margin-bottom:.6rem">${it.i}</div><div style="font-size:.83rem;font-weight:600;margin-bottom:.3rem">${it.t}</div><p style="font-size:.73rem;color:var(--muted);line-height:1.6">${it.d}</p></div>`).join('');go('svc-detail')}
+function showLegal(type){document.getElementById('legal-content').innerHTML=LEGAL[type];document.getElementById('btn-tos').className=type==='tos'?'bp':'bg';document.getElementById('btn-pp').className=type==='pp'?'bp':'bg'}
+(function(){document.getElementById('faqlist').innerHTML=FAQS.map((f,i)=>`<div class="faqitem" id="faq${i}"><div class="faqq" onclick="toggleFaq(${i})"><span>${f.q}</span><span class="faqarrow">+</span></div><div class="faqa">${f.a}</div></div>`).join('');showLegal('tos')})();
+function toggleFaq(i){document.getElementById('faq'+i).classList.toggle('open')}
+function subForm(){const n=document.getElementById('ffn').value,e=document.getElementById('fem').value;if(!n||!e){alert('Please fill in at least your name and email.');return;}document.getElementById('reply-email').textContent=e;const sub=document.getElementById('fsvc').value||'General Inquiry';const msg=document.getElementById('fmsg').value;const ph=document.getElementById('fph').value;const ln=document.getElementById('fln').value;const body=`Name: ${n} ${ln}\nEmail: ${e}\nPhone: ${ph||'N/A'}\nPackage: ${sub}\n\nMessage:\n${msg}`;window.location.href=`mailto:edgeddigital@gmail.com?subject=New Project Inquiry — ${sub}&body=${encodeURIComponent(body)}`;document.getElementById('fsuc').classList.add('show');document.querySelector('#contact-page .bp').style.display='none';['ffn','fln','fem','fph','fmsg'].forEach(id=>document.getElementById(id).value='');document.getElementById('fsvc').selectedIndex=0}
+// STARS
+(function(){const c=document.getElementById('sc'),ctx=c.getContext('2d');let W,H,stars=[],nebulas=[],shooters=[];function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}resize();window.addEventListener('resize',()=>{resize();init()});function Star(){this.x=Math.random()*W;this.y=Math.random()*H;this.r=Math.random()*2.5+.5;this.vx=(Math.random()-.5)*.22;this.vy=(Math.random()-.5)*.22;this.a=Math.random()*.95+.35;this.fl=Math.random()*Math.PI*2;this.fs=Math.random()*.03+.008;const t=Math.random();this.col=t<.35?[0,255,255]:t<.72?[204,0,255]:t<.88?[255,0,187]:[255,255,255]}function Nebula(){this.x=Math.random()*W;this.y=Math.random()*H;this.rx=Math.random()*280+100;this.ry=Math.random()*160+60;this.a=Math.random()*.18+.08;this.col=Math.random()>.5?'204,0,255':'0,255,255';this.drift=Math.random()*.002-.001;this.angle=0}function Shooter(){this.x=Math.random()*W;this.y=0;this.vx=(Math.random()-.5)*10;this.vy=Math.random()*7+5;this.len=Math.random()*100+60;this.a=1;this.col=Math.random()>.5?'0,255,255':'204,0,255'}function init(){stars=[];for(let i=0;i<220;i++)stars.push(new Star());nebulas=[];for(let i=0;i<10;i++)nebulas.push(new Nebula())}init();setInterval(()=>{if(shooters.length<4)shooters.push(new Shooter())},2500);function draw(){ctx.clearRect(0,0,W,H);nebulas.forEach(n=>{n.angle+=n.drift;const grd=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.rx);grd.addColorStop(0,`rgba(${n.col},${n.a})`);grd.addColorStop(.4,`rgba(${n.col},${n.a*.5})`);grd.addColorStop(1,'rgba(0,0,0,0)');ctx.save();ctx.translate(n.x,n.y);ctx.scale(1,n.ry/n.rx);ctx.translate(-n.x,-n.y);ctx.beginPath();ctx.arc(n.x,n.y,n.rx,0,Math.PI*2);ctx.fillStyle=grd;ctx.fill();ctx.restore()});ctx.strokeStyle='rgba(136,0,255,0.09)';ctx.lineWidth=.5;for(let x=0;x<W;x+=90){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=90){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}stars.forEach((s,i)=>{s.x+=s.vx;s.y+=s.vy;if(s.x<0||s.x>W)s.vx*=-1;if(s.y<0||s.y>H)s.vy*=-1;s.fl+=s.fs;const fa=s.a*(0.45+0.55*Math.sin(s.fl));const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*6);g.addColorStop(0,`rgba(${s.col[0]},${s.col[1]},${s.col[2]},${fa*.7})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.beginPath();ctx.arc(s.x,s.y,s.r*6,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(${s.col[0]},${s.col[1]},${s.col[2]},${Math.min(fa*2,1)})`;ctx.fill();for(let j=i+1;j<stars.length;j++){const dx=stars[j].x-s.x,dy=stars[j].y-s.y,d=Math.sqrt(dx*dx+dy*dy);if(d<110){ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(stars[j].x,stars[j].y);ctx.strokeStyle=`rgba(136,0,255,${.15*(1-d/110)})`;ctx.lineWidth=.5;ctx.stroke()}}});shooters=shooters.filter(s=>{s.x+=s.vx;s.y+=s.vy;s.a-=.012;if(s.a<=0)return false;const spd=Math.hypot(s.vx,s.vy),ex=s.x-s.vx*(s.len/spd),ey=s.y-s.vy*(s.len/spd);const grd=ctx.createLinearGradient(s.x,s.y,ex,ey);grd.addColorStop(0,`rgba(${s.col},${s.a})`);grd.addColorStop(1,'rgba(0,0,0,0)');ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(ex,ey);ctx.strokeStyle=grd;ctx.lineWidth=2;ctx.stroke();return s.y<H+100&&s.x>-100&&s.x<W+100});requestAnimationFrame(draw)}draw()})();
+// INTRO
+(function(){const ic=document.getElementById('ic'),ctx=ic.getContext('2d');ic.width=window.innerWidth;ic.height=window.innerHeight;const cx=ic.width/2,cy=ic.height/2;let pts=[];for(let i=0;i<200;i++){const a=Math.random()*Math.PI*2,spd=Math.random()*10+3;const t=Math.random();const col=t<.4?'0,255,255':t<.75?'204,0,255':'255,0,187';pts.push({x:cx,y:cy,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,a:1,r:Math.random()*3+.5,col})}let oa=0;function drawI(){ctx.clearRect(0,0,ic.width,ic.height);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=.95;p.vy*=.95;p.a*=.95;const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(${p.col},${p.a})`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.beginPath();ctx.arc(p.x,p.y,p.r*4,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(${p.col},${Math.min(p.a*2,1)})`;ctx.fill()});[70,130,190,250].forEach((r,ri)=>{ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);const col=ri%2===0?'0,255,255':'204,0,255';ctx.strokeStyle=`rgba(${col},${.4-ri*.07})`;ctx.lineWidth=1;ctx.shadowColor=`rgba(${col},.6)`;ctx.shadowBlur=12;ctx.stroke();ctx.shadowBlur=0});for(let i=0;i<8;i++){const a=oa+i*(Math.PI*2/8),r=120,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;const col=i%3===0?'0,255,255':i%3===1?'204,0,255':'255,0,187';const g=ctx.createRadialGradient(px,py,0,px,py,7);g.addColorStop(0,`rgba(${col},1)`);g.addColorStop(1,'rgba(0,0,0,0)');ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.beginPath();ctx.arc(px,py,3.5,0,Math.PI*2);ctx.fillStyle=`rgba(${col},1)`;ctx.fill()}oa+=.045;if(pts.some(p=>p.a>.005))requestAnimationFrame(drawI)}drawI();
+setTimeout(()=>{document.getElementById('intro').classList.add('go')},60);setTimeout(()=>{document.getElementById('ibf').style.width='100%'},250);[0,1,2,3,4].forEach(i=>{setTimeout(()=>{const el=document.getElementById('i'+i);el.style.transition='all .5s cubic-bezier(.16,1,.3,1)';el.style.opacity='1';el.style.transform='translateY(0)';el.style.boxShadow='0 0 30px rgba(204,0,255,.8),0 0 60px rgba(204,0,255,.3)';el.style.borderColor='rgba(204,0,255,.9)'},700+i*130)});
+setTimeout(()=>{let idx=0;const iv=setInterval(()=>{document.querySelectorAll('.iic').forEach(el=>{el.style.background='transparent';el.style.transform='translateY(0) scale(1)'});const el=document.getElementById('i'+idx);el.style.background='rgba(204,0,255,.25)';el.style.transform='translateY(-6px) scale(1.18)';el.style.boxShadow='0 0 40px rgba(204,0,255,1),0 0 80px rgba(204,0,255,.5)';setTimeout(()=>{el.style.transform='translateY(0) scale(1)';el.style.background='transparent'},380);idx=(idx+1)%5},260);setTimeout(()=>{clearInterval(iv);launch()},3200)},950);
+function launch(){const el=document.getElementById('intro');el.style.transition='opacity .7s,transform .7s';el.style.opacity='0';el.style.transform='scale(1.06)';setTimeout(()=>{el.style.display='none';document.getElementById('app').classList.add('on')},700)}})();
+</script>
+</body></html>
